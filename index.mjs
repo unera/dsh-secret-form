@@ -924,7 +924,10 @@ export function apply(ctx, config = {}) {
 
   const credentialsOf = () => (typeof ctx?.get === 'function' ? ctx.get('credentials') : ctx?.credentials);
   const handler = createRouteHandler({ forms, shares, settings, logger, credentialsOf, notifier });
-  const route = { kind: 'prefix', path: settings.routePrefix, handler };
+  // A form link is opened by a person who has no DSH session; the page's own
+  // uuid token is the only credential. The web server's default `required`
+  // admission answered 401 before the handler could check that token.
+  const route = { kind: 'prefix', path: settings.routePrefix, auth: 'anonymous', handler };
 
   if (typeof ctx?.webServer?.register !== 'function') {
     throw new TypeError('dsh-secret-form: the webServer service is required');
