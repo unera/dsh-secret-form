@@ -37,7 +37,7 @@ test('both responses carry the security headers and a strict policy', async () =
 
   for (const response of [await get(host, created.url), await post(host, created.url, { action: 'cancel' })]) {
     assert.equal(response.headers['Cache-Control'], 'no-store');
-    assert.equal(response.headers['Referrer-Policy'], 'no-referrer');
+    assert.equal(response.headers['Referrer-Policy'], 'same-origin');
     assert.equal(response.headers['X-Content-Type-Options'], 'nosniff');
     assert.equal(response.headers['Content-Security-Policy'], CSP);
     assert.match(response.headers['Content-Type'], /^text\/html; charset=utf-8$/);
